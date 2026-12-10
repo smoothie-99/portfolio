@@ -250,8 +250,28 @@ function closeDialog() {
 
 dialogClose?.addEventListener("click", closeDialog);
 projectDialog?.addEventListener("close", () => { document.body.classList.remove("dialog-open"); opener?.focus(); });
+// A dialog's padding and backdrop can both target the dialog itself.
+function isBackdropPoint(event) {
+  if (event.target !== projectDialog) return false;
+  const rect = projectDialog.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX >= rect.right ||
+         event.clientY < rect.top || event.clientY >= rect.bottom;
+}
+
+let backdropPress = false;
+projectDialog?.addEventListener("pointerdown", (event) => {
+  backdropPress = event.isPrimary && event.button === 0 && isBackdropPoint(event);
+});
+projectDialog?.addEventListener("pointercancel", () => {
+  backdropPress = false;
+});
 projectDialog?.addEventListener("click", (event) => {
-  if (event.target === projectDialog) closeDialog();
+  const shouldClose = backdropPress && isBackdropPoint(event);
+  backdropPress = false;
+  if (shouldClose) closeDialog();
+});
+projectDialog?.addEventListener("close", () => {
+  backdropPress = false;
 });
 
 document.addEventListener("keydown", (event) => {
