@@ -12,7 +12,7 @@
 
 ## 1. 요약
 
-배포 전 검사에서 확인된 주요 기능과 보안 검사 기준을 충족했다. UI 및 품질 결함 3건을 수정하고 재검증했으며, Gitleaks에서 비밀값 탐지 0건을 확인했다. 최종 소스 정리 이후 성능 점수 94점은 자체 목표(90 이상)를 충족한다. 운영 환경에서 TLS 1.3 및 보안 헤더 6종을 확인하고 CSP 관련 SEO 회귀 결함을 추가 수정했다. 최종 운영 Lighthouse 4개 영역 100점은 사용자 보고 결과이며, 마지막 수정 이후 개별 헤더 및 기능 회귀 로그는 미첨부 상태다.
+배포 전 검사에서 확인된 주요 기능과 보안 검사 기준을 충족했다. UI 및 품질 결함 3건을 수정하고 재검증했으며, Gitleaks에서 비밀값 탐지 0건을 확인했다. 최종 소스 정리 이후 성능 점수 94점은 자체 목표(90 이상)를 충족한다. 운영 환경에서 TLS 1.3 및 보안 헤더 6종을 확인하고 CSP 관련 SEO 회귀 결함을 추가 수정했다. 최종 운영 Lighthouse 4개 영역 100점은 사용자 보고 결과이며, 마지막 수정 이후 헤더 및 robots.txt 응답과 Gitleaks 재검사 결과를 추가 확보했다. 기능별 회귀 로그는 미첨부 상태다.
 
 ## 2. 품질 검증
 
@@ -57,7 +57,7 @@
 | SEC-03 | Secret Scanning | Gitleaks Git 이력 최초 31 commits, 219.02KB, 375ms, no leaks found. 최종 Git 및 dir 재검사 모두 no leaks found 보고 | 통과 |
 | SEC-04 | DOM XSS | 위험 함수 검색 0건, textContent/createElement 사용 확인, 링크는 정적 프로젝트 데이터에서 생성. 이전 hash 처리 파일은 미사용 확인 후 제거 | 통과(정적 검토 범위) |
 | SEC-05 | 네트워크 | 사용자 단계 완료 보고. 외부 자동 요청, Fetch/XHR, WS, 실패 요청 검사 대상 | 완료 보고(개별 로그 미첨부) |
-| SEC-06 | 운영 HTTPS 및 헤더 | HTTPS 200, HTTP 308, 인증서 검증 성공, TLS 1.3, 보안 헤더 6종 실응답 확인(PR #5 이후) | 통과(관측 범위); PR #6 이후 헤더 원본 및 Mixed Content 개별 기록 미첨부 |
+| SEC-06 | 운영 HTTPS 및 헤더 | HTTPS 200, HTTP 308, 인증서 검증 성공, TLS 1.3, 보안 헤더 6종 실응답 확인(PR #5 이후) | 통과(관측 범위); PR #6 이후 헤더 재검증 완료; Mixed Content 개별 기록 미첨부 |
 
 ### 재현 명령
 
@@ -95,7 +95,7 @@ Gitleaks와 키워드 검색은 규칙 기반 탐지이며 모든 비밀값이�
 
 ## 8. 결론 및 후속 작업
 
-배포 및 보안 강화 이후 운영 Lighthouse 네 영역 모두 100점을 달성했다는 사용자 보고를 확보했다. HTTPS/TLS와 6개 선정 헤더의 적용을 실응답으로 확인했다. 마지막 변경 이후 헤더 재조회 및 기능별 회귀 결과를 별도로 보관하면 검증 추적성을 높일 수 있다. 검증 범위 밖 취약점 부재 또는 완전한 보안을 보장하지 않는다.
+배포 및 보안 강화 이후 운영 Lighthouse 네 영역 모두 100점을 달성했다는 사용자 보고를 확보했다. HTTPS/TLS와 6개 선정 헤더의 적용을 실응답으로 확인했다. 마지막 변경 이후 헤더 재조회도 완료했으며 기능별 회귀 결과를 별도로 보관하면 검증 추적성을 높일 수 있다. 검증 범위 밖 취약점 부재 또는 완전한 보안을 보장하지 않는다.
 
 ## 9. 운영 환경 보안 검증 상세 (2026-12-10 KST)
 
@@ -128,7 +128,7 @@ Production: https://hs-engineer.vercel.app/
 
 선정 헤더 적용 범위 1/6 → 6/6. 이는 전체 보안 점수가 아니다. HSTS preload 지시어는 실제 preload 목록 등록을 증명하지 않는다. 공개 정적 콘텐츠의 Access-Control-Allow-Origin: *는 관측했으나 인증 데이터 노출로 판단하지 않았다.
 
-PR #5에서 설정을 추가했고 PR #6에서 robots.txt 검사 회귀를 수정했다. 최종 설정은 connect-src 'self'로 동일 출처 연결을 허용하며 그 외 출처 연결 차단과 다른 헤더를 유지한다. robots.txt는 User-agent: * 및 Allow: /로 공개 크롤링을 허용한다. 최종 운영 Lighthouse 점수는 사용자 보고 기준 100/100/100/100이다. 최종 응답 헤더와 robots.txt의 개별 curl 출력은 아직 미첨부다.
+PR #5에서 설정을 추가했고 PR #6에서 robots.txt 검사 회귀를 수정했다. 최종 설정은 connect-src 'self'로 동일 출처 연결을 허용하며 그 외 출처 연결 차단과 다른 헤더를 유지한다. robots.txt는 User-agent: * 및 Allow: /로 공개 크롤링을 허용한다. 최종 운영 Lighthouse 점수는 사용자 보고 기준 100/100/100/100이다. 최종 응답 헤더와 robots.txt는 2026-12-10 14:55:56~57 UTC의 사용자 제공 curl 결과로 재확인했다.
 
 ### 재현 및 유지관리
 
@@ -140,3 +140,12 @@ openssl s_client -connect hs-engineer.vercel.app:443 -servername hs-engineer.ver
 ```
 
 배포 변경 시 Console/Network, 모달 7개, CSP 및 Mixed Content 오류 여부, Lighthouse Desktop/Mobile을 재검사하고 결과를 보관한다. 신규 커밋은 Gitleaks로 재검사한다. 현재 보고서 갱신 커밋은 애플리케이션 변경이 아닌 문서 변경이다.
+
+### 최종 제출 전 재검사
+
+- HTTPS 루트 및 robots.txt: HTTP 200, 선정 보안 헤더 6개 유지, CSP connect-src 'self' 확인.
+- robots.txt: text/plain; charset=utf-8, User-agent: *, Allow: / 확인.
+- Gitleaks Git: 37 commits, 약 247.86 KB, 160ms, no leaks found.
+- Gitleaks dir: 약 68.98 KB, 42.7ms, no leaks found.
+- QA-BUG-04: Lighthouse 전 영역 100점 사용자 보고 및 최종 curl 결과로 재검증 완료.
+- 위 재검사는 문서 갱신 전 사용자 실행 결과이며, 이후 문서 커밋 자체는 해당 스캔 범위에 포함되었다고 주장하지 않는다.
