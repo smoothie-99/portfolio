@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="백엔드 개발 및 시스템·네트워크 보안 프로젝트를 소개하는 개인 포트폴리오">
   <title>Engineering Portfolio | Backend &amp; Security</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/navigation.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -23,142 +23,52 @@
         <p class="lead">API와 데이터 구조 설계, 서비스 배포 경험을 바탕으로 시스템·네트워크 보안과 접근 통제까지 문제 해결 영역을 확장하고 있습니다.</p>
         <ul class="tags" aria-label="사용 기술"><li>Java · Spring Boot</li><li>Linux</li><li>Network Security</li><li>IAM</li><li>Security Assessment</li></ul>
       </section>
-      <nav class="section-links" aria-label="포트폴리오 영역"><a href="#security-work">보안 프로젝트</a><a href="#work">개발 프로젝트</a><a href="#about">소개 및 자격증</a><a href="#skills">기술 스택</a><a href="#contact">연락처</a></nav>
-      <section id="security-work" class="work" aria-labelledby="projects-title">
-        <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2 id="projects-title">Security Projects</h2></div>
-        <div class="projects">
-          <article class="project">
-            <div class="card-top"><svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span aria-hidden="true">↗</span></div>
-            <p class="project-label">01 Security Assessment</p>
-            <h3><a class="project-link" href="#assessment">공격 표면 분석 및 하드닝<span class="sr-only"> 상세 보기</span></a></h3>
-            <p class="description">노출 서비스를 식별하고 보안 조치 전후의 시스템 상태를 비교했습니다.</p>
-            <div class="implementation"><span class="eyebrow">IMPLEMENTATION</span><p>포트 스캔 · 패치 · 서비스 비활성화 · 재진단</p></div>
-            <div class="result"><strong>111/tcp 미표시</strong><span>보안 조치 이후 재스캔 결과</span></div>
-            <ul class="tags" aria-label="사용 기술"><li>Nmap</li><li>RHEL</li><li>firewalld</li></ul>
-            <div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div>
-          </article>
-          <article class="project">
-            <div class="card-top"><svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg><span aria-hidden="true">↗</span></div>
-            <p class="project-label">02 Identity &amp; Access</p>
-            <h3><a class="project-link" href="#iam">중앙 집중형 접근 통제<span class="sr-only"> 상세 보기</span></a></h3>
-            <p class="description">직무별 서버 접근 및 관리자 권한을 제한하는 정책을 구성했습니다.</p>
-            <div class="implementation"><span class="eyebrow">IMPLEMENTATION</span><p>HBAC · Sudo · 인증 오류 분석</p></div>
-            <div class="result"><strong>Access Granted</strong><span>HBAC 정책 평가 결과</span></div>
-            <ul class="tags" aria-label="사용 기술"><li>FreeIPA</li><li>SSSD</li><li>HBAC</li><li>Sudo</li></ul>
-            <div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div>
-          </article>
-          <article class="project">
-            <div class="card-top"><svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 7v5c0 5-5 8-9 10-4-2-9-5-9-10V7z"/><path d="m8 12 3 3 5-6"/></svg><span aria-hidden="true">↗</span></div>
-            <p class="project-label">03 Application Security</p>
-            <h3><a class="project-link" href="#application">웹 서비스 데이터 보호<span class="sr-only"> 상세 보기</span></a></h3>
-            <p class="description">인증 기반 데이터 접근 구조를 구성하고 비인증 요청을 제한했습니다.</p>
-            <div class="implementation"><span class="eyebrow">IMPLEMENTATION</span><p>인증 · RLS · 서버 측 데이터 접근</p></div>
-            <div class="result"><strong>HTTP 401 / 404</strong><span>비인증 요청 및 삭제 후 조회 검증</span></div>
-            <ul class="tags" aria-label="사용 기술"><li>Supabase</li><li>RLS</li><li>Vercel</li></ul>
-            <div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div>
-          </article>
-        </div>
-      </section>
-      <section class="page-section projects-section" id="work">
-        <div class="section-heading centered"><h2>Development Projects</h2><p>백엔드, 데이터·API, 인프라 및 애플리케이션 개발 경험입니다.</p></div>
-        <div class="project-toolbar" aria-label="프로젝트 필터"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">전체</button><button class="filter-button" type="button" data-filter="backend" aria-pressed="false">백엔드</button><button class="filter-button" type="button" data-filter="data-api" aria-pressed="false">데이터 · API</button><button class="filter-button" type="button" data-filter="infra" aria-pressed="false">인프라</button><button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI 연계</button><button class="filter-button" type="button" data-filter="personal" aria-pressed="false">개인 프로젝트</button></div>
-        <div class="project-grid">
-          <article class="project-card" data-project="cook" data-category="backend data-api infra" role="button" tabindex="0" aria-label="내 요리를 부탁해 프로젝트 상세 보기"><div class="project-image project-image-cook"><img src="./assets/ppt/image15.png" alt="내 요리를 부탁해 게임 화면" /><span class="project-type">팀 프로젝트</span></div><div class="project-body"><p class="project-role">Backend · Infra · Client</p><h3>내 요리를 부탁해</h3><p>JWT 인증, 도감 갱신 규칙, PostgreSQL 저장과 배포까지 맡은 비대칭 협동 요리 게임입니다.</p><ul class="project-tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JWT</li><li>Docker</li></ul><span class="project-link">자세히 보기 <span>→</span></span></div></article>
-          <article class="project-card" data-project="jipchak" data-category="backend data-api infra ai" role="button" tabindex="0" aria-label="JipChak 프로젝트 상세 보기"><div class="project-image project-image-jipchak"><img src="./assets/ppt/image10.png" alt="JipChak 게임 영상 화면" /><span class="project-type">팀 프로젝트</span></div><div class="project-body"><p class="project-role">Infra · Backend · AI Integration</p><h3>JipChak</h3><p>RealSense·YOLO 추론 결과와 Redis QR 세션, 게임 영상 조회를 하나의 사용자 흐름으로 연결했습니다.</p><ul class="project-tags"><li>Spring Boot</li><li>Redis</li><li>RunPod</li><li>YOLO</li><li>AWS</li></ul><span class="project-link">자세히 보기 <span>→</span></span></div></article>
-          <article class="project-card" data-project="hearbe" data-category="backend data-api collaboration" role="button" tabindex="0" aria-label="HearBe 프로젝트 상세 보기"><div class="project-image project-image-hearbe"><img src="./assets/ppt/image8.png" alt="HearBe 쇼핑 플랫폼 화면" /><span class="project-type">팀 프로젝트</span></div><div class="project-body"><p class="project-role">Frontend · Backend API Collaboration</p><h3>HearBe</h3><p>주문·찜 API 응답 누락을 찾아 DTO를 보완하고 화면까지 재연동한 시각장애인용 쇼핑 플랫폼입니다.</p><ul class="project-tags"><li>Spring Boot</li><li>Postman</li><li>DTO</li><li>React</li><li>Redis</li></ul><span class="project-link">자세히 보기 <span>→</span></span></div></article>
-          <article class="project-card" data-project="finance" data-category="personal data-api" role="button" tabindex="0" aria-label="소울링 캐릭터 반응형 가계부 프로젝트 상세 보기"><div class="project-image project-image-finance"><div class="finance-art" aria-hidden="true"><div class="finance-phone"><span class="finance-status">4월의 소울링</span><strong>₩ 428,000</strong><span class="finance-mascot">●ᴥ●</span><i></i><i></i><i></i><i></i></div></div><span class="project-type">개인 프로젝트 · 개발 중</span></div><div class="project-body"><p class="project-role">Product · Data · Mobile</p><h3>소울링 · 캐릭터 반응형 가계부</h3><p>수입·지출을 로컬에 저장하고 월별 합계에 따라 캐릭터가 반응하는 개인 금융 기록 앱입니다.</p><ul class="project-tags"><li>React Native</li><li>TypeScript</li><li>AsyncStorage</li><li>Java</li></ul><span class="project-link">자세히 보기 <span>→</span></span></div></article>
-        </div>
-      </section>
-      <section class="page-section intro-section" id="about">
-        <div class="section-heading"><h2>소개</h2><p>기계 설계 현장에서 익힌 구조적 사고를 소프트웨어 설계와 문제 해결로 확장하고 있습니다.</p></div>
-        <div class="intro-profile">
-          <div><p class="panel-label">BACKEND DEVELOPER</p><h3>강한솔</h3><p>문제를 정의하고 구조를 설계한 뒤, 실제 동작으로 끝까지 검증합니다.</p></div>
-          <div class="profile-links"><a href="mailto:kanghansol9266@naver.com">Email ↗</a><a href="https://github.com/smoothie-99" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-        </div>
-        <div class="intro-grid">
-          <article class="intro-career">
-            <p class="panel-label">경력 및 경험</p>
-            <div class="career-timeline">
-              <div class="timeline"><span class="timeline-dot" aria-hidden="true">01</span><div><h3>2차전지 믹싱 장비 제조 회사</h3><p class="career-role">기계 설계 엔지니어 · 1년</p><ul><li>음·양극 믹싱 장비 도면 설계·수정 및 BOM 작성</li><li>모터·베어링·커플링 구매와 외주 제작사 협업</li><li>생산 현장 실측으로 간섭과 작업 공간을 검토해 도면 개선</li><li>STAR-CCM+ 교육 내용을 사내 가이드로 문서화·공유</li></ul></div></div>
-              <div class="timeline timeline-education"><span class="timeline-dot" aria-hidden="true">02</span><div><h3>삼성 청년 SW·AI 아카데미</h3><p class="career-role">SSAFY · Java 기반 웹 개발 교육</p><ul><li>Java·Spring Boot 기반 백엔드와 알고리즘 학습</li><li>요구사항·기능 명세, ERD, REST API 설계</li><li>Git·Jira 기반 팀 협업과 프로젝트 수행</li><li>Postman 검증 및 Docker·AWS 배포 경험</li></ul></div></div>
-            </div>
-          </article>
-          <aside class="intro-records">
-            <section><p class="panel-label">취득 자격증</p><div class="record-list"><article><span>2025.12</span><strong>정보처리기사</strong></article><article><span>2023.08</span><strong>컴퓨터활용능력 1급</strong></article></div></section>
-            <section><p class="panel-label">수상 내역</p><div class="record-list"><article><span>2026.03</span><strong>2인 비대칭 요리게임</strong></article></div></section>
-          </aside>
-        </div>
-      </section>
-      <section class="page-section stack-section" id="skills">
-        <div class="section-heading"><h2>기술 스택</h2><p>프로젝트에서 직접 사용하고 연동·검증한 기술입니다.</p></div>
-        <div class="stack-groups">
-          <article><h3>Language</h3><div class="stack-items"><span><b>Java</b></span><span><b>Python</b></span><span><b>JavaScript</b></span><span><b>TypeScript</b></span><span><b>SQL</b></span></div></article>
-          <article><h3>Framework</h3><div class="stack-items"><span><b>Spring Boot</b></span><span><b>Spring Security</b></span><span><b>JPA</b></span><span><b>React</b></span><span><b>React Native</b></span></div></article>
-          <article><h3>Database</h3><div class="stack-items"><span><b>PostgreSQL</b></span><span><b>Redis</b></span><span><b>AsyncStorage</b></span></div></article>
-          <article><h3>Infra / DevOps</h3><div class="stack-items"><span><b>AWS EC2</b></span><span><b>Docker</b></span><span><b>Nginx</b></span><span><b>Jenkins</b></span></div></article>
-          <article><h3>Tools</h3><div class="stack-items"><span><b>Postman</b></span><span><b>Jira</b></span><span><b>Git</b></span><span><b>GitLab</b></span></div></article>
-        </div>
-      </section>
-      <section class="page-section contact-section" id="contact">
-        <div class="contact-simple"><h2>CONTACT</h2><div class="contact-cards"><div class="contact-item"><span>01</span><div><small>NAME</small><strong>강한솔</strong></div></div><a class="contact-item" href="mailto:kanghansol9266@naver.com"><span>02</span><div><small>EMAIL</small><strong>kanghansol9266@naver.com</strong></div></a><a class="contact-item" href="https://github.com/smoothie-99" target="_blank" rel="noreferrer"><span>03</span><div><small>GITHUB</small><strong>github.com/smoothie-99</strong></div></a></div></div>
+      <nav class="section-links" aria-label="포트폴리오 영역"><a href="#about">경력 및 교육</a><a href="#certifications">자격증</a><a href="#skills">SW 역량</a><a href="#work">개발 프로젝트</a><a href="#security-work">보안 프로젝트</a><a href="#contact">연락처</a></nav>
+<section class="page-section" id="about" aria-labelledby="career-title"><div class="section-heading"><h2 id="career-title">Career &amp; Education</h2></div><ol class="career-timeline-vertical">
+  <li class="career-step">
+    <p class="career-date"><time datetime="2023-11">2023.11</time> ~ <time datetime="2024-10">2024.10</time></p>
+    <h3>TSI — 2차전지 믹싱 장비</h3>
+    <p class="career-role">기계 설계 엔지니어</p>
+    <p class="career-description">장비 설계·BOM 작성, 구매 및 외주 제작 협업, 현장 간섭 검토와 도면 개선, 사내 교육 가이드 문서화.</p>
+  </li>
+  <li class="career-step">
+    <p class="career-date"><time datetime="2025-07">2025.07</time> ~ <time datetime="2026-06">2026.06</time></p>
+    <h3>삼성 청년 SW·AI 아카데미 (SSAFY)</h3>
+    <p class="career-role">Java 기반 소프트웨어 개발 교육</p>
+    <p class="career-description">Java·Spring Boot, 알고리즘, ERD·REST API 설계, 팀 프로젝트 및 Docker·AWS 배포.</p>
+  </li>
+  <li class="career-step">
+    <p class="career-date"><time datetime="2026-10">2026.10</time> ~ <time datetime="2027-01">2027.01</time> <span class="career-current">교육 중 · 종료 예정</span></p>
+    <h3>ALEPH 보안 교육</h3>
+    <p class="career-role">시스템 · 네트워크 · IAM 보안</p>
+    <p class="career-description">Linux 시스템 및 네트워크 보안, FreeIPA 접근 통제, AD/GPO, 보안 진단과 웹 데이터 보호 실습.</p>
+  </li>
+</ol></section>
+<section class="page-section" id="certifications" aria-labelledby="cert-title"><div class="section-heading"><h2 id="cert-title">Certifications</h2></div><div class="credential-grid"><article><strong>정보처리기사</strong><span>2025.12</span></article><article><strong>컴퓨터활용능력 1급</strong><span>2023.08</span></article></div><p class="award">수상 · 2026.03 · 2인 비대칭 요리게임</p></section>
+<section class="page-section" id="skills" aria-labelledby="skills-title"><div class="section-heading"><h2 id="skills-title">SW 역량</h2><p>직접 구현하거나 실습한 범위를 기준으로 정리했습니다.</p></div><div class="competency-grid"><article><h3>Java / Spring Boot</h3><p class="panel-label">서비스 구현 경험</p><p>REST API, JWT 인증, JPA 연관관계 및 트랜잭션 기반 게임 기록 저장 로직 구현.</p></article><article><h3>SQL / PostgreSQL / MySQL / Redis</h3><p class="panel-label">데이터 설계 및 연동 경험</p><p>ERD 설계, 관계형 데이터 저장·조회, Redis TTL 기반 임시 세션 관리.</p></article><article><h3>Linux / RHEL</h3><p class="panel-label">시스템 관리 실습 경험</p><p>사용자·그룹·권한 관리, SSH, firewalld, 서비스 상태 및 로그 점검.</p></article><article><h3>Docker / CI·CD</h3><p class="panel-label">배포 및 장애 분석 경험</p><p>Docker Compose, Nginx, Jenkins, AWS 환경에서 서비스 구성 및 배포 로그 확인.</p></article><article><h3>Python / AI 연계</h3><p class="panel-label">프로젝트 활용 경험</p><p>YOLO 객체 탐지와 깊이 데이터 활용, AI 추론 결과와 서비스 API 연계.</p></article><article><h3>IAM / Network Security</h3><p class="panel-label">정책 구성 및 진단 실습</p><p>FreeIPA HBAC·Sudo, AD/GPO, Nmap 기반 서비스 노출 진단과 재스캔.</p></article></div></section>
+<section class="page-section" id="work" aria-labelledby="work-title"><div class="section-heading"><h2 id="work-title">Development Projects</h2></div><div class="project-grid unified-grid"><article class="project-card unified-card" data-project="cook" role="button" tabindex="0" aria-label="내 요리를 부탁해 — 실시간 비대칭 협동 요리 게임 상세 보기"><p class="project-label">01 Backend · Infra · Client</p><h3>내 요리를 부탁해 — 실시간 비대칭 협동 요리 게임</h3><p class="description">JWT 인증, 게임 기록 및 도감 갱신 API와 배포 검증</p><div class="result"><strong>게임 기록·도감 갱신 검증</strong><span>낮은 등급 재요청 시 기존 기록 유지</span></div><ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article>
+<article class="project-card unified-card" data-project="jipchak" role="button" tabindex="0" aria-label="JipChak — AI 인형뽑기 성공 확률 예측 서비스 상세 보기"><p class="project-label">02 Infra · Backend · AI</p><h3>JipChak — AI 인형뽑기 성공 확률 예측 서비스</h3><p class="description">객체 탐지, 깊이 데이터, QR 영상 조회 연동</p><div class="result"><strong>AI 추론과 QR 영상 연동</strong><span>QR 조회 오류를 데이터 흐름별로 추적</span></div><ul class="tags" aria-label="사용 기술"><li>Spring Boot</li><li>Redis</li><li>YOLO</li><li>RunPod</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article>
+<article class="project-card unified-card" data-project="hearbe" role="button" tabindex="0" aria-label="HearBe — 시각장애인용 쇼핑 플랫폼 상세 보기"><p class="project-label">03 Frontend · Backend API Collaboration</p><h3>HearBe — 시각장애인용 쇼핑 플랫폼</h3><p class="description">주문·찜 응답 누락 분석 및 DTO 수정</p><div class="result"><strong>API 응답 누락 개선</strong><span>Postman 재검증 후 화면 재연동</span></div><ul class="tags" aria-label="사용 기술"><li>React</li><li>Spring Boot</li><li>Postman</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article>
+<article class="project-card unified-card" data-project="linkcut" role="button" tabindex="0" aria-label="LinkCut — 실시간 원격 네컷사진 서비스 상세 보기"><p class="project-label">04 Backend</p><h3>LinkCut — 실시간 원격 네컷사진 서비스</h3><p class="description">촬영 세션, 결과 저장 및 다운로드 흐름 설계</p><div class="result"><strong>5분 TTL 세션 관리</strong><span>Redis 임시 세션과 DB 결과 저장 분리</span></div><ul class="tags" aria-label="사용 기술"><li>Spring Boot</li><li>MySQL</li><li>Redis</li><li>Docker</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article></div></section>
+<section class="page-section" id="security-work" aria-labelledby="security-work-title"><div class="section-heading"><h2 id="security-work-title">Security Projects</h2></div><div class="project-grid unified-grid"><article class="project-card unified-card" data-project="assessment" role="button" tabindex="0" aria-label="공격 표면 분석 및 시스템 하드닝 상세 보기"><p class="project-label">01 Security Assessment</p><h3>공격 표면 분석 및 시스템 하드닝</h3><p class="description">포트 스캔 · 패치 · 서비스 비활성화 · 재진단</p><div class="result"><strong>111/tcp 미표시</strong><span>보안 조치 이후 재스캔 결과</span></div><ul class="tags" aria-label="사용 기술"><li>Nmap</li><li>RHEL</li><li>firewalld</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article>
+<article class="project-card unified-card" data-project="iam" role="button" tabindex="0" aria-label="FreeIPA 기반 중앙 집중형 접근 통제 상세 보기"><p class="project-label">02 Identity &amp; Access</p><h3>FreeIPA 기반 중앙 집중형 접근 통제</h3><p class="description">HBAC · Sudo 정책 구성 및 인증 오류 분석</p><div class="result"><strong>Access Granted</strong><span>HBAC 정책 평가 결과</span></div><ul class="tags" aria-label="사용 기술"><li>FreeIPA</li><li>SSSD</li><li>HBAC</li><li>Sudo</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article>
+<article class="project-card unified-card" data-project="application" role="button" tabindex="0" aria-label="웹 애플리케이션 인증 및 데이터 보호 상세 보기"><p class="project-label">03 Application Security</p><h3>웹 애플리케이션 인증 및 데이터 보호</h3><p class="description">인증 · RLS · 서버 측 데이터 접근</p><div class="result"><strong>HTTP 401 / 404</strong><span>비인증 요청 및 삭제 후 조회 검증</span></div><ul class="tags" aria-label="사용 기술"><li>Supabase</li><li>RLS</li><li>Vercel</li></ul><div class="card-bottom" aria-hidden="true"><span>View Project</span><span>→</span></div></article></div></section>
+<section class="page-section contact-section" id="contact">
+        <div class="contact-simple"><h2>CONTACT</h2><div class="contact-cards"><a class="contact-item" href="mailto:kanghansol9266@naver.com"><span>01</span><div><small>EMAIL</small><strong>kanghansol9266@naver.com</strong></div></a><a class="contact-item" href="https://github.com/smoothie-99" target="_blank" rel="noreferrer"><span>02</span><div><small>GITHUB</small><strong>github.com/smoothie-99</strong></div></a></div></div>
       </section>
     </div>
-    <section id="assessment" class="view detail" aria-labelledby="assessment-title" hidden>
-      <a class="back" href="#home">← All Projects</a>
-      <div class="detail-heading">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-        <p class="eyebrow">01 Security Assessment</p>
-        <h1 id="assessment-title" tabindex="-1">공격 표면 분석 및 하드닝</h1>
-        <p class="lead">노출 서비스를 식별하고 보안 조치 전후의 시스템 상태를 비교했습니다.</p>
-        <ul class="tags" aria-label="사용 기술"><li>Nmap</li><li>RHEL</li><li>firewalld</li></ul>
-      </div>
-      <div class="detail-grid">
-        <section class="detail-panel wide"><h2>프로젝트 개요</h2><p>실습 서버의 서비스 노출을 점검해야 했습니다. 공격 표면을 파악하고 불필요한 노출을 줄이는 것이 목표였습니다.</p></section>
-        <section class="detail-panel wide"><h2>주요 보안 조치</h2><p>포트와 서비스를 식별하고 패치 및 서비스 비활성화 후 재스캔했습니다.</p></section>
-        <section class="detail-panel wide detail-result"><h2>검증 결과</h2><strong class="detail-metric">111/tcp 미표시</strong><p>조치 후 재스캔 결과에서 111/tcp가 나타나지 않았습니다.</p></section>
-      </div>
-      <nav class="detail-nav" aria-label="프로젝트 탐색"><span></span><a href="#iam">다음 프로젝트 →</a></nav>
-    </section>
-    <section id="iam" class="view detail" aria-labelledby="iam-title" hidden>
-      <a class="back" href="#home">← All Projects</a>
-      <div class="detail-heading">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>
-        <p class="eyebrow">02 Identity &amp; Access</p>
-        <h1 id="iam-title" tabindex="-1">중앙 집중형 접근 통제</h1>
-        <p class="lead">직무별 서버 접근 및 관리자 권한을 제한하는 정책을 구성했습니다.</p>
-        <ul class="tags" aria-label="사용 기술"><li>FreeIPA</li><li>SSSD</li><li>HBAC</li><li>Sudo</li></ul>
-      </div>
-      <div class="detail-grid">
-        <section class="detail-panel wide"><h2>프로젝트 개요</h2><p>직무별 서버 접근 및 관리자 권한을 제한해야 했습니다. 그룹 기반 최소 권한 정책을 구성하고 평가하는 것이 목표였습니다.</p></section>
-        <section class="detail-panel wide"><h2>주요 보안 조치</h2><p>HBAC와 Sudo 정책을 구성하고 그룹 누락 및 SSSD 상태를 분석했습니다.</p></section>
-        <section class="detail-panel wide detail-result"><h2>검증 결과</h2><strong class="detail-metric">Access Granted</strong><p>HBAC 정책 평가에서 대상 사용자의 접근 허용 결과를 확인했습니다.</p></section>
-      </div>
-      <nav class="detail-nav" aria-label="프로젝트 탐색"><a href="#assessment">← 이전 프로젝트</a><a href="#application">다음 프로젝트 →</a></nav>
-    </section>
-    <section id="application" class="view detail" aria-labelledby="application-title" hidden>
-      <a class="back" href="#home">← All Projects</a>
-      <div class="detail-heading">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 7v5c0 5-5 8-9 10-4-2-9-5-9-10V7z"/><path d="m8 12 3 3 5-6"/></svg>
-        <p class="eyebrow">03 Application Security</p>
-        <h1 id="application-title" tabindex="-1">웹 서비스 데이터 보호</h1>
-        <p class="lead">인증 기반 데이터 접근 구조를 구성하고 비인증 요청을 제한했습니다.</p>
-        <ul class="tags" aria-label="사용 기술"><li>Supabase</li><li>RLS</li><li>Vercel</li></ul>
-      </div>
-      <div class="detail-grid">
-        <section class="detail-panel wide"><h2>프로젝트 개요</h2><p>정적 데이터의 직접 노출 가능성을 줄여야 했습니다. 인증 기반 데이터 접근 구조를 구성하는 것이 목표였습니다.</p></section>
-        <section class="detail-panel wide"><h2>주요 보안 조치</h2><p>DB 이전 후 서버 함수, RLS, 인증 및 서버 전용 환경변수를 적용했습니다.</p></section>
-        <section class="detail-panel wide detail-result"><h2>검증 결과</h2><strong class="detail-metric">HTTP 401 / 404</strong><p>비인증 요청의 HTTP 401과 삭제 후 재조회 시 HTTP 404를 확인했습니다.</p></section>
-      </div>
-      <nav class="detail-nav" aria-label="프로젝트 탐색"><a href="#iam">← 이전 프로젝트</a><span></span></nav>
-    </section>
   </main>
   <footer class="shell footer"><span>Engineering Portfolio</span></footer>
   <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="프로젝트 상세 닫기">×</button>
-      <div class="dialog-hero"><div><p class="dialog-type" data-dialog-type></p><h2 id="dialog-title" data-dialog-title></h2><p data-dialog-summary></p><ul class="project-tags" data-dialog-tags></ul><a class="dialog-github" data-dialog-github target="_blank" rel="noreferrer">GitHub 저장소 ↗</a></div><div class="dialog-visual"><img data-dialog-image alt="" /><div class="finance-art dialog-finance-art" data-dialog-finance hidden aria-hidden="true"><div class="finance-phone"><span class="finance-status">4월의 소울링</span><strong>₩ 428,000</strong><span class="finance-mascot">●ᴥ●</span><i></i><i></i><i></i><i></i></div></div></div></div>
+      <div class="dialog-heading">
+        <div><p class="dialog-type" data-dialog-type></p><h2 id="dialog-title" data-dialog-title></h2></div>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="프로젝트 상세 닫기">×</button>
+      </div>
+      <div class="dialog-hero"><div><p data-dialog-summary></p><ul class="project-tags" data-dialog-tags></ul><div data-dialog-github></div></div><div class="dialog-visual"><img data-dialog-image alt="" /></div></div>
       <dl class="dialog-meta"><div><dt>담당 역할</dt><dd data-dialog-role></dd></div><div><dt>구성</dt><dd data-dialog-team></dd></div><div><dt>핵심 영역</dt><dd data-dialog-domain></dd></div></dl>
       <section class="dialog-architecture" aria-labelledby="architecture-title"><h3 id="architecture-title">시스템 아키텍처</h3><div class="architecture-flow" data-dialog-architecture></div><p data-dialog-architecture-note></p></section>
-      <nav class="dialog-tabs" aria-label="프로젝트 상세 바로가기"><button class="active" type="button" data-detail-jump="overview">프로젝트 개요</button><button type="button" data-detail-jump="features">주요 구현</button><button type="button" data-detail-jump="decision">기술적 판단</button><button type="button" data-detail-jump="result">성과</button></nav>
+      
+      <div class="result dialog-result" data-dialog-result></div>
       <div class="dialog-detail" data-dialog-detail></div>
     </dialog>
   <script src="./script.js" defer></script>
