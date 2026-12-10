@@ -161,12 +161,9 @@ function renderArchitecture(project) {
   project.architecture.forEach((item, index) => {
     const node = document.createElement("span");
     node.className = "architecture-node";
-    const logo = document.createElement("img");
-    logo.src = architectureIcons[item.icon];
-    logo.alt = "";
     const label = document.createElement("strong");
     label.textContent = item.label;
-    node.append(logo, label);
+    node.append(label);
     flow.append(node);
     if (index < project.architecture.length - 1) {
       const arrow = document.createElement("b");
@@ -238,7 +235,7 @@ detailJumps.forEach((button) => {
     if (!target) return;
     detailJumps.forEach((item) => item.classList.toggle("active", item === button));
     const top = target.getBoundingClientRect().top - projectDialog.getBoundingClientRect().top + projectDialog.scrollTop - 62;
-    projectDialog.scrollTo({ top, behavior: "smooth" });
+    projectDialog.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 });
 
