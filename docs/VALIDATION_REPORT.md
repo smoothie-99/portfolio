@@ -2,7 +2,9 @@
 
 - 검증일: 2026-12-10 (KST)
 - 저장소: smoothie-99/portfolio
-- 대상 브랜치: feat/portfolio-career-projects
+- 배포 전 대상 브랜치: feat/portfolio-career-projects
+- 운영 대상: https://hs-engineer.vercel.app/
+- 운영 설정 기준 커밋: `50b1d4f380312ea8b1027d699eabcd4ff55d14a6`
 - 최종 소스 기준: `60d543f3834759fa869eb4a03ccf518a99708b74`
 - 환경: Windows, Git Bash, Chrome DevTools, Node.js, 로컬 HTTP 서버(루프백 8000번), Gitleaks 8.30.1
 - 범위: 정적 HTML/CSS/JavaScript 포트폴리오, 프로젝트 7개 및 상세 모달, 추적 파일과 접근 가능한 Git 이력. 연결된 외부 프로젝트 자체는 범위 제외.
@@ -10,7 +12,7 @@
 
 ## 1. 요약
 
-배포 전 검사에서 확인된 주요 기능과 보안 검사 기준을 충족했다. UI 및 품질 결함 3건을 수정하고 재검증했으며, Gitleaks에서 비밀값 탐지 0건을 확인했다. 최종 소스 정리 이후 성능 점수 94점은 자체 목표(90 이상)를 충족한다. 운영 환경 검증과 일부 최종 회귀 테스트의 개별 증적은 남아 있다.
+배포 전 검사에서 확인된 주요 기능과 보안 검사 기준을 충족했다. UI 및 품질 결함 3건을 수정하고 재검증했으며, Gitleaks에서 비밀값 탐지 0건을 확인했다. 최종 소스 정리 이후 성능 점수 94점은 자체 목표(90 이상)를 충족한다. 운영 환경에서 TLS 1.3 및 보안 헤더 6종을 확인하고 CSP 관련 SEO 회귀 결함을 추가 수정했다. 최종 운영 Lighthouse 4개 영역 100점은 사용자 보고 결과이며, 마지막 수정 이후 개별 헤더 및 기능 회귀 로그는 미첨부 상태다.
 
 ## 2. 품질 검증
 
@@ -32,6 +34,8 @@
 | 최초 | 100 | 100 | 96 | 90 |
 | 결함 수정 후 | 100 | 100 | 100 | 100 |
 | 최종 소스 정리 후 | 94 | 미기재 | 미기재 | 미기재 |
+| 운영 보안 헤더 적용 후 | 100 | 100 | 100 | 91 |
+| robots.txt/CSP 수정 후 운영 재검사 | 100 | 100 | 100 | 100 |
 
 최종 성능 측정: FCP 0.4s, LCP 0.4s, TBT 0ms, CLS 0, Speed Index 2.7s. 요약 LCP와 세부 렌더링 지연 4,300ms가 불일치하므로 원인을 확정하지 않았다. 4.1KiB CSS의 렌더 차단 및 캐시 권고는 배포 환경에서 재평가한다. 100점 자체를 목표로 추가 수정하지 않는다.
 
@@ -42,6 +46,7 @@
 | QA-BUG-01 | 모달 내부 여백 클릭 시 종료 | dialog 자체를 클릭 대상으로 판단하던 코드에 경계 좌표 및 pointerdown 조건 추가 | 좌표 판정 사례 7개 통과, 사용자 브라우저 재검증 6개 완료 |
 | QA-BUG-02 | favicon.ico 404 | 로컬 SVG favicon 생성 및 HTML 명시 연결 | Lighthouse 재검사 100점 보고 |
 | QA-BUG-03 | 링크 크롤링 경고 | href 없는 모달 앵커가 유력 원인. 실제 주소가 있을 때만 앵커 동적 생성, rel 속성 설정 | 정적 href 누락 0개, Lighthouse SEO 100점 보고 |
+| QA-BUG-04 | robots.txt Lighthouse 검사 실패(CSP violation) | connect-src 'none'을 'self'로 변경하고 루트 robots.txt 추가. 외부 출처 연결 제한 및 다른 헤더 유지 | 운영 Lighthouse 전 영역 100점 사용자 보고 |
 
 ## 4. 보안 검증
 
@@ -52,7 +57,7 @@
 | SEC-03 | Secret Scanning | Gitleaks Git 이력 최초 31 commits, 219.02KB, 375ms, no leaks found. 최종 Git 및 dir 재검사 모두 no leaks found 보고 | 통과 |
 | SEC-04 | DOM XSS | 위험 함수 검색 0건, textContent/createElement 사용 확인, 링크는 정적 프로젝트 데이터에서 생성. 이전 hash 처리 파일은 미사용 확인 후 제거 | 통과(정적 검토 범위) |
 | SEC-05 | 네트워크 | 사용자 단계 완료 보고. 외부 자동 요청, Fetch/XHR, WS, 실패 요청 검사 대상 | 완료 보고(개별 로그 미첨부) |
-| SEC-06 | 운영 HTTPS 및 헤더 | 배포 후 TLS, 리다이렉트, CSP, nosniff, Referrer-Policy, 프레이밍 정책 등 실제 응답 확인 | 미검증 |
+| SEC-06 | 운영 HTTPS 및 헤더 | HTTPS 200, HTTP 308, 인증서 검증 성공, TLS 1.3, 보안 헤더 6종 실응답 확인(PR #5 이후) | 통과(관측 범위); PR #6 이후 헤더 원본 및 Mixed Content 개별 기록 미첨부 |
 
 ### 재현 명령
 
@@ -90,4 +95,48 @@ Gitleaks와 키워드 검색은 규칙 기반 탐지이며 모든 비밀값이�
 
 ## 8. 결론 및 후속 작업
 
-배포 전 검증 결과는 전반적으로 양호하다. 최종 기능별 회귀 확인, PR 대상 브랜치 확인 및 병합 후 실제 배포 URL에서 HTTPS와 보안 헤더, 링크, Console/Network, Lighthouse를 재검증한다. 운영 검증 전에는 전체 보안 검증 완료 또는 취약점 부재를 주장하지 않는다.
+배포 및 보안 강화 이후 운영 Lighthouse 네 영역 모두 100점을 달성했다는 사용자 보고를 확보했다. HTTPS/TLS와 6개 선정 헤더의 적용을 실응답으로 확인했다. 마지막 변경 이후 헤더 재조회 및 기능별 회귀 결과를 별도로 보관하면 검증 추적성을 높일 수 있다. 검증 범위 밖 취약점 부재 또는 완전한 보안을 보장하지 않는다.
+
+## 9. 운영 환경 보안 검증 상세 (2026-12-10 KST)
+
+Production: https://hs-engineer.vercel.app/
+
+| 항목 | 실제 확인 결과 |
+|---|---|
+| HTTPS | HTTP 200 OK |
+| HTTP 전환 | 308 Permanent Redirect, HTTPS Location |
+| 서버 인증서 | 와일드카드 *.vercel.app, 호스트명 검증 성공 |
+| 발급 기관 | Google Trust Services WR1 |
+| 유효기간 (UTC) | 2026-10-31 11:46:10 ~ 2027-01-29 11:46:09 |
+| 신뢰 검증 | Verify return code: 0 (ok) |
+| 협상 프로토콜 | TLS 1.3 |
+| Cipher | TLS_AES_128_GCM_SHA256 |
+| 키 교환 | X25519 |
+
+인증서 유효기간은 검사 시점의 값이며 갱신 시 달라질 수 있다. 구형 TLS 차단 여부는 별도 검사하지 않았다. 세션 PSK 및 티켓 등 세션 관련 원문은 기록하지 않는다.
+
+### 보안 헤더 적용 전후
+
+| 헤더 | 최초 운영 | PR #5 적용 후 실응답 |
+|---|---|---|
+| Strict-Transport-Security | 적용 | max-age=63072000; includeSubDomains; preload |
+| Content-Security-Policy | 없음 | default-src 'none'; 동일 출처 스크립트·스타일·이미지, connect-src 'none' |
+| X-Content-Type-Options | 없음 | nosniff |
+| X-Frame-Options | 없음 | DENY |
+| Referrer-Policy | 없음 | strict-origin-when-cross-origin |
+| Permissions-Policy | 없음 | camera=(), microphone=(), geolocation=(), payment=(), usb=() |
+
+선정 헤더 적용 범위 1/6 → 6/6. 이는 전체 보안 점수가 아니다. HSTS preload 지시어는 실제 preload 목록 등록을 증명하지 않는다. 공개 정적 콘텐츠의 Access-Control-Allow-Origin: *는 관측했으나 인증 데이터 노출로 판단하지 않았다.
+
+PR #5에서 설정을 추가했고 PR #6에서 robots.txt 검사 회귀를 수정했다. 최종 설정은 connect-src 'self'로 동일 출처 연결을 허용하며 그 외 출처 연결 차단과 다른 헤더를 유지한다. robots.txt는 User-agent: * 및 Allow: /로 공개 크롤링을 허용한다. 최종 운영 Lighthouse 점수는 사용자 보고 기준 100/100/100/100이다. 최종 응답 헤더와 robots.txt의 개별 curl 출력은 아직 미첨부다.
+
+### 재현 및 유지관리
+
+```bash
+curl -sI https://hs-engineer.vercel.app/
+curl -i https://hs-engineer.vercel.app/robots.txt
+curl -I http://hs-engineer.vercel.app/
+openssl s_client -connect hs-engineer.vercel.app:443 -servername hs-engineer.vercel.app -verify_hostname hs-engineer.vercel.app -verify_return_error < /dev/null
+```
+
+배포 변경 시 Console/Network, 모달 7개, CSP 및 Mixed Content 오류 여부, Lighthouse Desktop/Mobile을 재검사하고 결과를 보관한다. 신규 커밋은 Gitleaks로 재검사한다. 현재 보고서 갱신 커밋은 애플리케이션 변경이 아닌 문서 변경이다.
