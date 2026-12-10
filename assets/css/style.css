@@ -168,5 +168,14 @@ body.dialog-open { overflow:hidden; }
 @media (max-width: 520px) { .career-step { padding-left: 26px; padding-bottom: 20px; } .career-step h3 { font-size: 17px; } .career-current { margin-left: 0; } }
 
 /* Close control scrolls with dialog content; visible keyboard focus remains. */
-.dialog-close { position: static; display: block; margin: 0 0 8px auto; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 0; padding: 0; font-size: 30px; line-height: 1; color: var(--ink); }
+
+
+
+/* Modal heading and close control share the scrolling content flow. */
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dialog-heading > div { min-width: 0; }
+.dialog-heading .dialog-type { margin: 0 0 4px; color: var(--accent); font-size: 12px; }
+.dialog-heading h2 { margin: 0; }
+.dialog-close { position: static; flex: 0 0 44px; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 0; padding: 0; border: 0; background: transparent; border-radius: 0; box-shadow: none; color: var(--ink); font-size: 30px; line-height: 1; }
 .dialog-close:hover { color: var(--accent); }
+.dialog-close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
