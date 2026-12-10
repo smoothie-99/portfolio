@@ -193,9 +193,17 @@ function openProject(projectKey) {
   }
 
   const github = projectDialog.querySelector("[data-dialog-github]");
+  github.replaceChildren();
   github.hidden = !activeProject.github;
-  if (activeProject.github) github.href = activeProject.github;
-  else github.removeAttribute("href");
+  if (activeProject.github) {
+    const link = document.createElement("a");
+    link.className = "dialog-github";
+    link.href = activeProject.github;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "GitHub 저장소 ↗";
+    github.append(link);
+  }
 
   const resultBox = projectDialog.querySelector("[data-dialog-result]");
   resultBox.replaceChildren();
